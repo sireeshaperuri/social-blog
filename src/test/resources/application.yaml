@@ -1,0 +1,39 @@
+spring:
+  application:
+    name: social-blog-test
+
+  # H2 Database Configuration for Testing
+  datasource:
+    url: jdbc:h2:mem:testdb;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE;MODE=MySQL
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+
+  # JPA/Hibernate Configuration
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.H2Dialect
+        format_sql: false
+
+# Server Configuration
+server:
+  port: 0
+
+# JWT Configuration
+jwt:
+  secret: 404E635266556A586E3272357538782F413F4428472B4B6250645367566B5970394E635266556A586E3272357538782F413F4428472B4B6250645367566B5971
+  expiration: 3600000
+
+# Logging Configuration
+logging:
+  level:
+    org.socai.blog: WARN
+    org.springframework.security: WARN
+    org.hibernate: WARN
+
+
+
